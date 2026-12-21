@@ -1,3 +1,4 @@
+ HEAD
 # Veil — AES-Encrypted BPCS Image Steganography
 
 Hide a password-encrypted text message inside an ordinary image. The
@@ -140,3 +141,6 @@ NumPy frame (`H × W × channels`), so a video pipeline would mainly need to:
 3. write frames back with a **lossless** codec (e.g. FFV1 in an `.mkv`
    container, or a PNG image sequence) — like images, BPCS-in-video cannot
    survive lossy compression (H.264/H.265 would destroy the hidden bits).
+
+# Secure-Data-Hiding
+A secure data hiding system using AES encryption and BPCS steganography to protect confidential information and files within digital images.
