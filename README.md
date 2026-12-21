@@ -1,6 +1,5 @@
- HEAD
-# Veil — AES-Encrypted BPCS Image Steganography
 
+# StegoVault Data – AES-Encrypted BPCS Image Steganography
 Hide a password-encrypted text message inside an ordinary image. The
 message is invisible to the eye and unreadable without the password, even
 if someone suspects the image is carrying data.
