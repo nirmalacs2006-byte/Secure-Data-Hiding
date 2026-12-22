@@ -46,16 +46,16 @@ These measures improve confidentiality and concealment but do not guarantee unde
 
 ## Key Features
 
-- **Password-based encryption:** AES-256-GCM with a key derived using PBKDF2-HMAC-SHA256 and a random salt.
-- **BPCS image steganography:** Embeds encrypted data in complex bit-plane blocks rather than relying only on least-significant bits.
-- **Dynamic embedding capacity:** Calculates the available message capacity for the selected cover image.
-- **Secure data embedding:** Combines the confidential message, password and cover image to produce a stego PNG.
-- **Secure data extraction:** Recovers and decrypts the embedded message using the correct password.
-- **Image upload and preview:** Browser-based interface for selecting images and viewing file information.
-- **Message usage indicator:** Displays message size in bytes relative to available embedding capacity.
-- **Lossless image output:** Exports stego images in PNG format to preserve embedded data.
-- **Authentication checks:** Rejects incorrect passwords and invalid authenticated ciphertext.
-- **Integrated web application:** Flask serves the frontend and exposes the processing APIs.
+- **Password-based encryption** 
+- **BPCS image steganography** 
+- **Dynamic embedding capacity** 
+- **Secure data embedding** 
+- **Secure data extraction** 
+- **Image upload and preview** 
+- **Message usage indicator** 
+- **Lossless image output** 
+- **Authentication checks** 
+- **Integrated web application** 
 
 ## How It Works
 
@@ -113,17 +113,7 @@ StegoVault Data uses two complementary security layers: **AES-256-GCM protects t
 
 > An incorrect password or invalid authenticated ciphertext results in a decryption error. Share the original PNG without editing or recompression, and communicate the password separately through a trusted channel.
 
-### BPCS Processing Technique
 
-1. Split each image color channel into eight bit-planes and convert the binary representation to Gray code.
-2. Divide the bit-planes into 8 × 8 blocks.
-3. Calculate block complexity using normalized horizontal and vertical bit transitions.
-4. Select blocks meeting the complexity threshold (default alpha = 0.3).
-5. Embed the encrypted payload in eligible blocks. Use checkerboard conjugation and a flag when necessary to preserve block complexity and enable recovery.
-6. Store a BPCS header containing the payload length to support extraction.
-7. Reconstruct the image and export it as a lossless PNG.
-
-Gray coding helps avoid artificial bit-plane complexity caused by binary transitions between adjacent intensity values.
 
 ## System Architecture
 
@@ -283,15 +273,7 @@ python -m pytest tests/ -v
 
 The existing project documentation describes 17 automated tests covering the processing pipeline. Run the suite to verify the current implementation.
 
-## Security Considerations and Limitations
 
-- Passwords are not intentionally persisted by the application. A random salt is stored with the ciphertext for key derivation.
-- AES-256-GCM provides confidentiality and authentication when used correctly. Password strength remains important because weak passwords can be guessed offline.
-- BPCS provides concealment, not guaranteed invisibility to steganalysis. The project has not undergone formal steganalysis testing or an independent security audit.
-- Embedded information depends on exact pixel values. Resizing, editing or lossy image recompression may destroy it.
-- Available embedding capacity varies with image dimensions and complexity.
-- The Flask development server and debug mode are intended for local development only. Production deployment requires debug mode disabled, a production WSGI server and HTTPS.
-- This is an educational implementation, not a certified security product. Do not rely on it for high-stakes secrecy.
 
 ## Future Enhancements
 
@@ -320,6 +302,6 @@ StegoVault Data demonstrates how authenticated encryption and image steganograph
 
 **StegoVault Data** · Encrypt. Conceal. Protect.
 
-Developed as an educational project in cryptography, steganography and web development.
+Developed a project in cryptography, steganography and web development.
 
 </div>
